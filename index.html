@@ -4,20 +4,63 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Claude Annotator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<div id="upload-page">
-    <h1>Claude annotator</h1>
-    <p>Load a the json chat file to begin</p>
-    <input
-    id = "file-input"
-    type="file"
-    accept=".json"/>
+<div id="upload-screen">
+    <h1>Claude Annotator</h1>
+    <p>Load a Claude conversation export to begin.</p>
+    <input type="file" id="file-input" accept=".json" />
 </div>
-<div id="app-screen">
-    <!-- app UI goes here -->
+<div id="app-screen" style="display: none;">
+    <div id="conversation-panel">
+        <div id="conversation-header">
+            <h2 id="convo-title"></h2>
+            <span id="convo-meta"></span>
+        </div>
+        <div id="messages-container"></div>
+    </div>
+    <div id="notes-panel">
+        <div id="notes-header">
+            <h3>Notes</h3>
+        </div>
+        <div id="global-note-section">
+            <label class="notes-section-label">Global note</label>
+            <textarea
+                id="global-note"
+                placeholder="Overall thoughts on this conversation..."
+            ></textarea>
+        </div>
+        <div id="message-notes-section">
+            <label class="notes-section-label">Message notes</label>
+            <div id="message-notes-container">
+                <p id="notes-empty-state">
+                    Hover any message and click + to add a note.
+                </p>
+            </div>
+        </div>
+        <div id="export-section">
+            <button id="export-btn">Export notes</button>
+        </div>
+    </div>
 </div>
-</body>
+<div id="export-modal" style="display: none;">
+    <div id="export-modal-inner">
+        <h3>Export notes</h3>
+        <label>Filename</label>
+        <input type="text" id="export-filename" placeholder="my-notes" />
+        <label>Preview</label>
+        <pre id="export-preview"></pre>
+        <div id="export-modal-actions">
+            <button id="export-cancel-btn">Cancel</button>
+            <button id="export-download-btn">Download .md</button>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="script.js"></script>
+</body>
 </html>
